@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang="ar">مكتب الدكتور حسين - خدمات التقديم للجامعات</title>
+    <title data-lang="fa">دفتر دکتر حسین - خدمات ثبت نام دانشگاه</title>
+    <title data-lang="en">Dr. Hussein Office - University Application Services</title>
+    <style>
+        /* أنماط عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a5276;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: var(--border-radius);
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lang-btn.active {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            max-width: 700px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .cta-button:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* قسم الخدمات */
+        .services {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            background-color: var(--primary-color);
+            color: white;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .service-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* قسم حول المكتب */
+        .about {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* قسم الاتصال */
+        .contact {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            background-color: var(--secondary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+        
+        .contact-form {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: 60vh;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px 0;
+            }
+            
+            .hero {
+                height: 50vh;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <!-- يمكن استبدال هذا بالشعار الفعلي -->
+                    <div style="width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-color); font-weight: bold;">ح</div>
+                    <div>
+                        <h1 data-lang="ar">مكتب الدكتور حسين</h1>
+                        <h1 data-lang="fa" style="display:none;">دفتر دکتر حسین</h1>
+                        <h1 data-lang="en" style="display:none;">Dr. Hussein Office</h1>
+                        <p data-lang="ar">خدمات التقديم للجامعات والمعاهد</p>
+                        <p data-lang="fa" style="display:none;">خدمات ثبت نام دانشگاه و موسسات</p>
+                        <p data-lang="en" style="display:none;">University Application Services</p>
+                    </div>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home" data-lang="ar">الرئيسية</a><a href="#home" data-lang="fa" style="display:none;">خانه</a><a href="#home" data-lang="en" style="display:none;">Home</a></li>
+                        <li><a href="#services" data-lang="ar">الخدمات</a><a href="#services" data-lang="fa" style="display:none;">خدمات</a><a href="#services" data-lang="en" style="display:none;">Services</a></li>
+                        <li><a href="#about" data-lang="ar">عن المكتب</a><a href="#about" data-lang="fa" style="display:none;">درباره دفتر</a><a href="#about" data-lang="en" style="display:none;">About Us</a></li>
+                        <li><a href="#contact" data-lang="ar">اتصل بنا</a><a href="#contact" data-lang="fa" style="display:none;">تماس با ما</a><a href="#contact" data-lang="en" style="display:none;">Contact Us</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="ar">العربية</button>
+                    <button class="lang-btn" data-lang="fa">فارسی</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2 data-lang="ar">مساعدة الطلاب العرب والإيرانيين للتقديم على الكليات والمعاهد</h2>
+                <h2 data-lang="fa" style="display:none;">کمک به دانشجویان عرب و ایرانی برای ثبت نام در دانشگاه‌ها و موسسات</h2>
+                <h2 data-lang="en" style="display:none;">Helping Arab and Iranian Students Apply to Universities and Colleges</h2>
+                <p data-lang="ar">نساعدك في رحلتك التعليمية من التقديم إلى القبول في أفضل الجامعات الحكومية والأهلية</p>
+                <p data-lang="fa" style="display:none;">در سفر شما از ثبت نام تا پذیرش در بهترین دانشگاه‌های دولتی و خصوصی کمک می‌کنیم</p>
+                <p data-lang="en" style="display:none;">We assist you in your educational journey from application to admission in top public and private universities</p>
+                <a href="#contact" class="cta-button" data-lang="ar">احصل على استشارة مجانية</a>
+                <a href="#contact" class="cta-button" data-lang="fa" style="display:none;">مشاوره رایگان دریافت کنید</a>
+                <a href="#contact" class="cta-button" data-lang="en" style="display:none;">Get Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="ar">خدماتنا</h2>
+                <h2 data-lang="fa" style="display:none;">خدمات ما</h2>
+                <h2 data-lang="en" style="display:none;">Our Services</h2>
+                <p data-lang="ar">نقدم مجموعة متكاملة من الخدمات لضمان نجاح طلبك للالتحاق بالجامعة</p>
+                <p data-lang="fa" style="display:none;">مجموعه کاملی از خدمات را برای موفقیت درخواست شما ارائه می‌دهیم</p>
+                <p data-lang="en" style="display:none;">We provide a comprehensive set of services to ensure the success of your university application</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎓</div>
+                    <div class="service-content">
+                        <h3 data-lang="ar">استشارة تعليمية</h3>
+                        <h3 data-lang="fa" style="display:none;">مشاوره تحصیلی</h3>
+                        <h3 data-lang="en" style="display:none;">Educational Consultation</h3>
+                        <p data-lang="ar">تقديم استشارات متخصصة حول أفضل الخيارات التعليمية المناسبة لمؤهلاتك واهتماماتك</p>
+                        <p data-lang="fa" style="display:none;">ارائه مشاوره تخصصی در مورد بهترین گزینه‌های تحصیلی مناسب مدارک و علایق شما</p>
+                        <p data-lang="en" style="display:none;">Providing specialized consultations on the best educational options suited to your qualifications and interests</p>
+                        <a href="#" class="cta-button" data-lang="ar">المزيد</a>
+                        <a href="#" class="cta-button" data-lang="fa" style="display:none;">بیشتر</a>
+                        <a href="#" class="cta-button" data-lang="en" style="display:none;">More</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📝</div>
+                    <div class="service-content">
+                        <h3 data-lang="ar">مساعدة في تقديم الطلبات</h3>
+                        <h3 data-lang="fa" style="display:none;">کمک در ثبت درخواست</h3>
+                        <h3 data-lang="en" style="display:none;">Application Assistance</h3>
+                        <p data-lang="ar">نساعدك في إعداد وتقديم طلبات الالتحاق بالكليات والمعاهد الحكومية والأهلية</p>
+                        <p data-lang="fa" style="display:none;">شما را در آماده‌سازی و ارسال درخواست‌های ثبت نام در دانشگاه‌ها و موسسات دولتی و خصوصی کمک می‌کنیم</p>
+                        <p data-lang="en" style="display:none;">We help you prepare and submit applications to public and private colleges and institutes</p>
+                        <a href="#" class="cta-button" data-lang="ar">المزيد</a>
+                        <a href="#" class="cta-button" data-lang="fa" style="display:none;">بیشتر</a>
+                        <a href="#" class="cta-button" data-lang="en" style="display:none;">More</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">📄</div>
+                    <div class="service-content">
+                        <h3 data-lang="ar">ترجمة الوثائق</h3>
+                        <h3 data-lang="fa" style="display:none;">ترجمه اسناد</h3>
+                        <h3 data-lang="en" style="display:none;">Document Translation</h3>
+                        <p data-lang="ar">ترجمة رسمية ومعتمدة للوثائق والمستندات المطلوبة للتقديم على الجامعات</p>
+                        <p data-lang="fa" style="display:none;">ترجمه رسمی و معتبر اسناد و مدارک مورد نیاز برای ثبت نام در دانشگاه</p>
+                        <p data-lang="en" style="display:none;">Official and certified translation of documents required for university applications</p>
+                        <a href="#" class="cta-button" data-lang="ar">المزيد</a>
+                        <a href="#" class="cta-button" data-lang="fa" style="display:none;">بیشتر</a>
+                        <a href="#" class="cta-button" data-lang="en" style="display:none;">More</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏫</div>
+                    <div class="service-content">
+                        <h3 data-lang="ar">توجه للجامعات</h3>
+                        <h3 data-lang="fa" style="display:none;">راهنمای دانشگاه</h3>
+                        <h3 data-lang="en" style="display:none;">University Guidance</h3>
+                        <p data-lang="ar">نساعدك في اختيار الجامعات والبرامج الأكاديمية المناسبة لمستقبلك المهني</p>
+                        <p data-lang="fa" style="display:none;">شما را در انتخاب دانشگاه‌ها و برنامه‌های آموزشی مناسب برای آینده شغلی کمک می‌کنیم</p>
+                        <p data-lang="en" style="display:none;">We help you choose universities and academic programs suitable for your professional future</p>
+                        <a href="#" class="cta-button" data-lang="ar">المزيد</a>
+                        <a href="#" class="cta-button" data-lang="fa" style="display:none;">بیشتر</a>
+                        <a href="#" class="cta-button" data-lang="en" style="display:none;">More</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <div class="service-content">
+                        <h3 data-lang="ar">استعداد للمقابلات</h3>
+                        <h3 data-lang="fa" style="display:none;">آمادگی مصاحبه</h3>
+                        <h3 data-lang="en" style="display:none;">Interview Preparation</h3>
+                        <p data-lang="ar">تحضيرك للمقابلات الشخصية مع ممثلي الجامعات وزيادة فرص قبولك</p>
+                        <p data-lang="fa" style="display:none;">شما را برای مصاحبه‌های شخصی با نمایندگان دانشگاه آماده می‌کنیم و شانس پذیرش شما را افزایش می‌دهیم</p>
+                        <p data-lang="en" style="display:none;">Prepare you for personal interviews with university representatives and increase your acceptance chances</p>
+                        <a href="#" class="cta-button" data-lang="ar">المزيد</a>
+                        <a href="#" class="cta-button" data-lang="fa" style="display:none;">بیشتر</a>
+                        <a href="#" class="cta-button" data-lang="en" style="display:none;">More</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🛂</div>
+                    <div class="service-content">
+                        <h3 data-lang="ar">مساعدة في تأشيرات الطلاب</h3>
+                        <h3 data-lang="fa" style="display:none;">کمک در ویزای دانشجویی</h3>
+                        <h3 data-lang="en" style="display:none;">Student Visa Assistance</h3>
+                        <p data-lang="ar">تقديم الدعم والإرشاد في عملية الحصول على تأشيرة الدراسة</p>
+                        <p data-lang="fa" style="display:none;">ارائه پشتیبانی و راهنمایی در فرآیند دریافت ویزای تحصیلی</p>
+                        <p data-lang="en" style="display:none;">Providing support and guidance in the process of obtaining a student visa</p>
+                        <a href="#" class="cta-button" data-lang="ar">المزيد</a>
+                        <a href="#" class="cta-button" data-lang="fa" style="display:none;">بیشتر</a>
+                        <a href="#" class="cta-button" data-lang="en" style="display:none;">More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حول المكتب -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="ar">عن مكتب الدكتور حسين</h2>
+                <h2 data-lang="fa" style="display:none;">درباره دفتر دکتر حسین</h2>
+                <h2 data-lang="en" style="display:none;">About Dr. Hussein's Office</h2>
+                <p data-lang="ar">خبرة تمتد لسنوات في مساعدة الطلاب على تحقيق أحلامهم الأكاديمية</p>
+                <p data-lang="fa" style="display:none;">تجربه‌ای چندساله در کمک به دانشجویان برای تحقق آرزوهای تحصیلی آن‌ها</p>
+                <p data-lang="en" style="display:none;">Years of experience in helping students achieve their academic dreams</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 data-lang="ar">من نحن</h2>
+                    <h2 data-lang="fa" style="display:none;">ما کیستیم</h2>
+                    <h2 data-lang="en" style="display:none;">Who We Are</h2>
+                    <p data-lang="ar">مكتب الدكتور حسين هو مكتب متخصص في تقديم الاستشارات والخدمات التعليمية للطلاب العرب والإيرانيين الراغبين في إكمال دراستهم في الجامعات والمعاهد الحكومية والأهلية.</p>
+                    <p data-lang="fa" style="display:none;">دفتر دکتر حسین یک دفتر متخصص در ارائه مشاوره و خدمات تحصیلی برای دانشجویان عرب و ایرانی است که تمایل دارند تحصیلات خود را در دانشگاه‌ها و موسسات دولتی و خصوصی ادامه دهند.</p>
+                    <p data-lang="en" style="display:none;">Dr. Hussein's office is a specialized office providing consultations and educational services to Arab and Iranian students wishing to continue their studies in public and private universities and institutes.</p>
+                    <p data-lang="ar">بخبرة تمتد لأكثر من 15 عاماً في مجال الاستشارات التعليمية، ساعدنا المئات من الطلاب على الالتحاق بأفضل الجامعات والمؤسسات التعليمية.</p>
+                    <p data-lang="fa" style="display:none;">با تجربه‌ای بیش از 15 سال در زمینه مشاوره تحصیلی، صد‌ها دانشجو را در پیوستن به بهترین دانشگاه‌ها و موسسات آموزشی کمک کرده‌ایم.</p>
+                    <p data-lang="en" style="display:none;">With over 15 years of experience in educational consulting, we have helped hundreds of students join the best universities and educational institutions.</p>
+                    <p data-lang="ar">نحن نؤمن بأن التعليم هو مفتاح النجاح، ونسعى جاهدين لتقديم أفضل الخدمات لطلابنا لتحقيق أهدافهم الأكاديمية والمهنية.</p>
+                    <p data-lang="fa" style="display:none;">ما معتقدیم که آموزش کلید موفقیت است و تلاش می‌کنیم بهترین خدمات را برای دانشجویانمان ارائه دهیم تا اهداف تحصیلی و شغلی خود را محقق کنند.</p>
+                    <p data-lang="en" style="display:none;">We believe that education is the key to success, and we strive to provide the best services to our students to achieve their academic and professional goals.</p>
+                    <a href="#contact" class="cta-button" data-lang="ar">اتصل بنا اليوم</a>
+                    <a href="#contact" class="cta-button" data-lang="fa" style="display:none;">امروز با ما تماس بگیرید</a>
+                    <a href="#contact" class="cta-button" data-lang="en" style="display:none;">Contact Us Today</a>
+                </div>
+                
+                <div class="about-image">
+                    <!-- يمكن استبدال هذه الصورة بصورة حقيقية للمكتب -->
+                    <div style="width: 100%; height: 400px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">
+                        صورة مكتب الدكتور حسين
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-lang="ar">اتصل بنا</h2>
+                <h2 data-lang="fa" style="display:none;">تماس با ما</h2>
+                <h2 data-lang="en" style="display:none;">Contact Us</h2>
+                <p data-lang="ar">نحن هنا لمساعدتك في رحلتك التعليمية. تواصل معنا اليوم</p>
+                <p data-lang="fa" style="display:none;">ما اینجاییم تا در سفر تحصیلی شما کمکتان کنیم. امروز با ما تماس بگیرید</p>
+                <p data-lang="en" style="display:none;">We are here to help you in your educational journey. Contact us today</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h3 data-lang="ar">عنوان المكتب</h3>
+                            <h3 data-lang="fa" style="display:none;">آدرس دفتر</h3>
+                            <h3 data-lang="en" style="display:none;">Office Address</h3>
+                            <p data-lang="ar">شارع الجامعة، المنطقة المركزية، المدينة</p>
+                            <p data-lang="fa" style="display:none;">خیابان دانشگاه، منطقه مرکزی، شهر</p>
+                            <p data-lang="en" style="display:none;">University Street, Central District, City</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h3 data-lang="ar">هاتف المكتب</h3>
+                            <h3 data-lang="fa" style="display:none;">تلفن دفتر</h3>
+                            <h3 data-lang="en" style="display:none;">Office Phone</h3>
+                            <p data-lang="ar">+966 12 345 6789</p>
+                            <p data-lang="fa" style="display:none;">+98 21 1234 5678</p>
+                            <p data-lang="en" style="display:none;">+966 12 345 6789</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-details">
+                            <h3 data-lang="ar">البريد الإلكتروني</h3>
+                            <h3 data-lang="fa" style="display:none;">ایمیل</h3>
+                            <h3 data-lang="en" style="display:none;">Email</h3>
+                            <p data-lang="ar">info@drhussein-office.com</p>
+                            <p data-lang="fa" style="display:none;">info@drhussein-office.com</p>
+                            <p data-lang="en" style="display:none;">info@drhussein-office.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <h3 data-lang="ar">ساعات العمل</h3>
+                            <h3 data-lang="fa" style="display:none;">ساعات کار</h3>
+                            <h3 data-lang="en" style="display:none;">Working Hours</h3>
+                            <p data-lang="ar">الأحد - الخميس: 9 ص - 5 م</p>
+                            <p data-lang="fa" style="display:none;">شنبه - چهارشنبه: 9 صبح - 5 بعد از ظهر</p>
+                            <p data-lang="en" style="display:none;">Sunday - Thursday: 9 AM - 5 PM</p>
+                            <p data-lang="ar">الجمعة والسبت: مغلق</p>
+                            <p data-lang="fa" style="display:none;">جمعه و شنبه: تعطیل</p>
+                            <p data-lang="en" style="display:none;">Friday & Saturday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name" data-lang="ar">الاسم الكامل</label>
+                            <label for="name" data-lang="fa" style="display:none;">نام کامل</label>
+                            <label for="name" data-lang="en" style="display:none;">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" data-lang="ar">البريد الإلكتروني</label>
+                            <label for="email" data-lang="fa" style="display:none;">ایمیل</label>
+                            <label for="email" data-lang="en" style="display:none;">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" data-lang="ar">رقم الهاتف</label>
+                            <label for="phone" data-lang="fa" style="display:none;">شماره تلفن</label>
+                            <label for="phone" data-lang="en" style="display:none;">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" data-lang="ar">رسالتك</label>
+                            <label for="message" data-lang="fa" style="display:none;">پیام شما</label>
+                            <label for="message" data-lang="en" style="display:none;">Your Message</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="cta-button" data-lang="ar">إرسال الرسالة</button>
+                        <button type="submit" class="cta-button" data-lang="fa" style="display:none;">ارسال پیام</button>
+                        <button type="submit" class="cta-button" data-lang="en" style="display:none;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-lang="ar">مكتب الدكتور حسين</h3>
+                    <h3 data-lang="fa" style="display:none;">دفتر دکتر حسین</h3>
+                    <h3 data-lang="en" style="display:none;">Dr. Hussein Office</h3>
+                    <p data-lang="ar">نساعد الطلاب العرب والإيرانيين في التقديم على الكليات والمعاهد الحكومية والأهلية لتحقيق أحلامهم الأكاديمية.</p>
+                    <p data-lang="fa" style="display:none;">ما به دانشجویان عرب و ایرانی در ثبت نام در دانشگاه‌ها و موسسات دولتی و خصوصی کمک می‌کنیم تا آرزوهای تحصیلی خود را محقق کنند.</p>
+                    <p data-lang="en" style="display:none;">We help Arab and Iranian students apply to public and private colleges and institutes to achieve their academic dreams.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-lang="ar">روابط سريعة</h3>
+                    <h3 data-lang="fa" style="display:none;">لینک‌های سریع</h3>
+                    <h3 data-lang="en" style="display:none;">Quick Links</h3>
+                    <ul>
+                        <li><a href="#home" data-lang="ar">الرئيسية</a><a href="#home" data-lang="fa" style="display:none;">خانه</a><a href="#home" data-lang="en" style="display:none;">Home</a></li>
+                        <li><a href="#services" data-lang="ar">الخدمات</a><a href="#services" data-lang="fa" style="display:none;">خدمات</a><a href="#services" data-lang="en" style="display:none;">Services</a></li>
+                        <li><a href="#about" data-lang="ar">عن المكتب</a><a href="#about" data-lang="fa" style="display:none;">درباره دفتر</a><a href="#about" data-lang="en" style="display:none;">About Us</a></li>
+                        <li><a href="#contact" data-lang="ar">اتصل بنا</a><a href="#contact" data-lang="fa" style="display:none;">تماس با ما</a><a href="#contact" data-lang="en" style="display:none;">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-lang="ar">خدماتنا</h3>
+                    <h3 data-lang="fa" style="display:none;">خدمات ما</h3>
+                    <h3 data-lang="en" style="display:none;">Our Services</h3>
+                    <ul>
+                        <li><a href="#" data-lang="ar">استشارة تعليمية</a><a href="#" data-lang="fa" style="display:none;">مشاوره تحصیلی</a><a href="#" data-lang="en" style="display:none;">Educational Consultation</a></li>
+                        <li><a href="#" data-lang="ar">مساعدة في تقديم الطلبات</a><a href="#" data-lang="fa" style="display:none;">کمک در ثبت درخواست</a><a href="#" data-lang="en" style="display:none;">Application Assistance</a></li>
+                        <li><a href="#" data-lang="ar">ترجمة الوثائق</a><a href="#" data-lang="fa" style="display:none;">ترجمه اسناد</a><a href="#" data-lang="en" style="display:none;">Document Translation</a></li>
+                        <li><a href="#" data-lang="ar">توجه للجامعات</a><a href="#" data-lang="fa" style="display:none;">راهنمای دانشگاه</a><a href="#" data-lang="en" style="display:none;">University Guidance</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-lang="ar">تابعنا</h3>
+                    <h3 data-lang="fa" style="display:none;">ما را دنبال کنید</h3>
+                    <h3 data-lang="en" style="display:none;">Follow Us</h3>
+                    <ul>
+                        <li><a href="#">فيسبوك</a></li>
+                        <li><a href="#">توییتر</a></li>
+                        <li><a href="#">اینستاگرام</a></li>
+                        <li><a href="#">لینکدین</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p data-lang="ar">جميع الحقوق محفوظة &copy; 2023 مكتب الدكتور حسين</p>
+                <p data-lang="fa" style="display:none;">تمام حقوق محفوظ است &copy; 1402 دفتر دکتر حسین</p>
+                <p data-lang="en" style="display:none;">All Rights Reserved &copy; 2023 Dr. Hussein Office</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // وظيفة تبديل اللغة
+        document.addEventListener('DOMContentLoaded', function() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            const elements = document.querySelectorAll('[data-lang]');
+
+            function switchLanguage(lang) {
+                // تغيير لغة المستند واتجاه النص
+                document.documentElement.lang = lang;
+                document.documentElement.dir = (lang === 'en' ? 'ltr' : 'rtl');
+
+                // تغيير العناصر حسب اللغة
+                elements.forEach(el => {
+                    if (el.getAttribute('data-lang') === lang) {
+                        el.style.display = '';
+                    } else {
+                        el.style.display = 'none';
+                    }
+                });
+
+                // تغيير عنوان الصفحة
+                const titles = document.querySelectorAll('title');
+                titles.forEach(t => {
+                    if (t.getAttribute('data-lang') === lang) {
+                        document.title = t.textContent;
+                    }
+                });
+
+                // تحديث زر اللغة النشطة
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
+            }
+
+            // استماع للأزرار
+            langButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const selectedLang = button.getAttribute('data-lang');
+                    switchLanguage(selectedLang);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
